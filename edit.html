@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تعديل أسعار العملات</title>
+
+<style>
+body{
+    font-family: Tahoma, Arial;
+    direction: rtl;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card{
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 320px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.input-group{
+    margin-bottom: 20px;
+}
+
+.input-group label{
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.input-group input{
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button{
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #00b09b, #96c93d);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover{
+    background: linear-gradient(135deg, #00b09b, #5e9e4b);
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>تعديل أسعار العملات</h2>
+
+    <div class="input-group">
+        <label for="usdBuy">سعر شراء الدولار</label>
+        <input type="number" id="usdBuy" placeholder="أدخل سعر شراء الدولار">
+    </div>
+
+    <div class="input-group">
+        <label for="usdSell">سعر بيع الدولار</label>
+        <input type="number" id="usdSell" placeholder="أدخل سعر بيع الدولار">
+    </div>
+
+    <div class="input-group">
+        <label for="eurBuy">سعر شراء اليورو</label>
+        <input type="number" id="eurBuy" placeholder="أدخل سعر شراء اليورو">
+    </div>
+
+    <div class="input-group">
+        <label for="eurSell">سعر بيع اليورو</label>
+        <input type="number" id="eurSell" placeholder="أدخل سعر بيع اليورو">
+    </div>
+
+    <div class="input-group">
+        <label for="sarBuy">سعر شراء الريال السعودي</label>
+        <input type="number" id="sarBuy" placeholder="أدخل سعر شراء الريال السعودي">
+    </div>
+
+    <div class="input-group">
+        <label for="sarSell">سعر بيع الريال السعودي</label>
+        <input type="number" id="sarSell" placeholder="أدخل سعر بيع الريال السعودي">
+    </div>
+
+    <button onclick="savePrices()">حفظ الأسعار</button>
+</div>
+
+<script>
+function savePrices() {
+    let usdBuy = document.getElementById("usdBuy").value;
+    let usdSell = document.getElementById("usdSell").value;
+    let eurBuy = document.getElementById("eurBuy").value;
+    let eurSell = document.getElementById("eurSell").value;
+    let sarBuy = document.getElementById("sarBuy").value;
+    let sarSell = document.getElementById("sarSell").value;
+
+    // تحقق من المدخلات
+    if (usdBuy === ""||  usdSell === ""||  eurBuy === ""||  eurSell === ""||  sarBuy === "" || sarSell === "") {
+        alert("يرجى إدخال جميع الأسعار");
+        return;
+    }
+
+    // حفظ الأسعار في localStorage
+    localStorage.setItem("usdBuy", usdBuy);
+    localStorage.setItem("usdSell", usdSell);
+    localStorage.setItem("eurBuy", eurBuy);
+    localStorage.setItem("eurSell", eurSell);
+    localStorage.setItem("sarBuy", sarBuy);
+    localStorage.setItem("sarSell", sarSell);
+
+    alert("تم حفظ الأسعار بنجاح ✅");
+}
+</script>
+
+</body>
+</html>
